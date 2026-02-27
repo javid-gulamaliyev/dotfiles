@@ -1,0 +1,67 @@
+promptToReturnFromSubprocess: false
+git:
+  branchPrefix: "javidg/"
+  paging:
+    colorArg: always
+    pager: delta --dark --paging=never --line-numbers --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
+gui:
+  nerdFontsVersion: "3"
+  # Use the mocha catppuccin theme
+  theme:
+    activeBorderColor:
+       - '#89b4fa'
+       - bold
+    inactiveBorderColor:
+       - '#a6adc8'
+    optionsTextColor:
+       - '#89b4fa'
+    selectedLineBgColor:
+       - '#313244'
+    selectedRangeBgColor:
+       - '#313244'
+    cherryPickedCommitBgColor:
+       - '#45475a'
+    cherryPickedCommitFgColor:
+       - '#89b4fa'
+    unstagedChangesColor:
+       - '#f38ba8'
+    defaultFgColor:
+       - '#cdd6f4'
+    searchingActiveBorderColor:
+       - '#f9e2af'
+
+  # theme:
+    # activeBorderColor:
+      # - "#62d8f1"
+      # - "bold"
+    # inactiveBorderColor:
+      # - "#8a8a8a"
+    # searchingActiveBorderColor:
+      # - "#62d8f1"
+      # - "bold"
+    # optionsTextColor:
+      # - "#ff9700"
+    # selectedLineBgColor:
+      # - "#404040"
+    # cherryPickedCommitFgColor:
+      # - "#62d8f1"
+    # cherryPickedCommitBgColor:
+      # - "#fc1a70"
+    # markedBaseCommitFgColor:
+      # - "#62d8f1"
+    # markedBaseCommitBgColor:
+      # - "#ffff87"
+    # unstagedChangesColor:
+      # - "#25394b"
+    # defaultFgColor:
+      # - "#ffffff"
+customCommands:
+  - context: "global" # Specifies the context where the shortcut is active
+    key: "E"
+    description: "Empty Commit with Message"
+    command: 'git commit --allow-empty -m "{{index .PromptResponses 0}}"'
+    prompts:
+      - type: input
+        title: "Enter empty commit message"
+        initialValue: ""
+
